@@ -60,3 +60,32 @@ Pregunta(enunciado="¿Qué parte de la planta absorbe el agua del suelo?", opcio
 ```
 
 **Resultado:** Se crearon las 5 tablas con SQLModel, la conexión con `DATABASE_URL`, el ciclo de vida en `app/main.py` y el diagrama `erDiagram` en `specs/plan.md`. Todas las pruebas base y `ruff check .` pasaron en verde.
+
+## API de actividades
+
+**Objetivo:** implementar el CRUD de actividades hasta que pasen las pruebas de aceptación.
+
+**Herramienta y modelo:** Antigravity con modelo Gemini.
+
+**Prompt:**
+```markdown
+## Rol
+Actúa como desarrollador backend con experiencia en FastAPI y SQLModel.
+
+## Objetivo
+Implementar la API de actividades de la historia H1: crear, listar, consultar, actualizar y eliminar actividades con sus preguntas, según el contrato.
+
+## Contexto
+Lee AGENTS.md, la historia H1 de specs/spec.md, app/modelos/__init__.py, app/db.py, tests/aceptacion/conftest.py y tests/aceptacion/test_actividades.py.
+
+## Restricciones
+- La lógica va en app/servicios/actividades.py y las rutas en app/rutas/actividades.py, sin lógica de negocio.
+- Las validaciones van en esquemas Pydantic (app/esquemas.py) para responder 422.
+- El router usa tags=["Actividades"] y Annotated[Session, Depends(obtener_sesion)].
+- No modifiques tests ni agregues dependencias.
+
+## Ejemplo
+POST /api/actividades con {"titulo": "Las partes de la planta", "orden": 1, "preguntas": [...]} responde 201 con id en actividad y preguntas.
+```
+
+**Resultado:** Se implementaron `app/esquemas.py`, `app/servicios/actividades.py` y `app/rutas/actividades.py` en el primer intento; las 19 pruebas (incluidas las 12 de aceptación) y `ruff check .` pasaron sin errores.
