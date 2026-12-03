@@ -1,6 +1,10 @@
-"""Esquemas Pydantic de entrada y salida para la API de actividades."""
+"""Esquemas Pydantic de entrada y salida para la API de actividades y entrada."""
+
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+
+AvatarValido = Literal["colibri", "tortuga", "delfin", "jaguar", "buho", "rana"]
 
 
 class PreguntaEntrada(BaseModel):
@@ -63,3 +67,21 @@ class ActividadSalida(BaseModel):
     descripcion: str
     orden: int
     preguntas: list[PreguntaSalida]
+
+
+class IngresoEntrada(BaseModel):
+    """Datos enviados por un niño para ingresar a una clase."""
+
+    codigo: str = Field(min_length=1)
+    nino_id: int
+    avatar: AvatarValido
+
+
+class NinoSalida(BaseModel):
+    """Representación pública de un niño participante."""
+
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    alias: str
+    avatar: str
