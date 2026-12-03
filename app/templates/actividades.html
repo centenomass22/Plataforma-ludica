@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block titulo %}Actividades | {{ curso }}{% endblock %}
+
+{% block contenido %}
+<header class="barra-superior">
+  <a class="marca" href="/" aria-label="Chispa, ir al inicio">
+    <span class="marca-icono" aria-hidden="true">✦</span>
+    <span class="marca-texto">chispa<small>APRENDE JUGANDO</small></span>
+  </a>
+  <nav class="navegacion" aria-label="Navegación principal">
+    <a href="/">Inicio</a>
+    <a class="enlace-activo" href="/actividades">Actividades</a>
+    <a href="/docs">API Docs</a>
+  </nav>
+</header>
+
+<main class="pagina">
+  <section class="seccion-cursos" style="margin-top: 32px;">
+    <div class="encabezado-seccion">
+      <div>
+        <p class="sobretitulo sobretitulo-suave">CATÁLOGO DEL DOCENTE · {{ curso|upper }}</p>
+        <h1>Actividades del curso ({{ mecanica }})</h1>
+        <p class="texto-seccion">Consulta las actividades registradas y la cantidad de preguntas de cada una.</p>
+      </div>
+      <a class="boton boton-oscuro" href="/">Volver al inicio</a>
+    </div>
+
+    {% if actividades %}
+      <div class="rejilla-cursos">
+        {% for actividad in actividades %}
+          <article class="tarjeta-curso">
+            <div class="ilustracion-curso fondo-menta" aria-hidden="true">
+              <span class="emoji-curso">🔬</span>
+            </div>
+            <div class="contenido-curso">
+              <div class="etiquetas-curso">
+                <span class="etiqueta etiqueta-menta">ORDEN {{ actividad.orden }}</span>
+                <span class="duracion">{{ actividad.preguntas | length }} preguntas</span>
+              </div>
+              <h3>{{ actividad.titulo }}</h3>
+              <p>{{ actividad.descripcion or "Actividad del curso de Ciencias." }}</p>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="texto-seccion">Todavía no hay actividades registradas.</p>
+    {% endif %}
+  </section>
+</main>
+{% endblock %}
