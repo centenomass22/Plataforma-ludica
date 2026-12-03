@@ -11,8 +11,12 @@ Me comprometo a cumplir las siguientes reglas durante el desarrollo de este proy
 
 | Comandos que el agente puede ejecutar sin confirmación | Comandos que requieren mi confirmación |
 | --- | --- |
-| (complete) | (complete) |
+| `pytest -v`, `ruff check .`, lectura de archivos, `git status`, `git diff` | `git push`, `pip install`, eliminar archivos o modificar pruebas |
 
-**Nombre:** (complete)
+## Aceptación
 
-**Fecha:** (complete)
+Leí esta política y la acepto. Respondo por todo lo que entrego, lo haya escrito o no la IA.
+
+**Nombre:** Miguel Angel Centeno Mass
+
+**Fecha:** 2026-12-03
