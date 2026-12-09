@@ -12,6 +12,7 @@ from app.modelos import Nino
 from app.rutas.dependencias import SesionDep
 from app.servicios.actividades import listar_actividades
 from app.servicios.juego import obtener_actividad_para_jugar
+from app.servicios.mecanica import progreso
 from app.servicios.ninos import (
     AVATARES,
     ingresar_nino,
@@ -174,12 +175,14 @@ def pagina_juego(request: Request, sesion: SesionDep):
     if nino is None:
         return RedirectResponse(url="/entrar", status_code=status.HTTP_303_SEE_OTHER)
     actividades = listar_actividades(sesion)
+    estado = progreso(sesion, nino.id)
     return plantillas.TemplateResponse(
         request,
         "juego.html",
         {
             "nino": nino,
             "actividades": actividades,
+            "progreso": estado,
             "curso": proyecto.CURSO,
             "mecanica": proyecto.MECANICA,
         },

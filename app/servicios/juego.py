@@ -11,6 +11,7 @@ from app.esquemas import (
 )
 from app.modelos import Actividad, Intento, Pregunta
 from app.servicios.fechas import ahora_colombia
+from app.servicios.mecanica import estrellas_por_intento
 
 
 def obtener_actividad_para_jugar(
@@ -83,5 +84,6 @@ def registrar_intento(
         aciertos=intento.aciertos,
         total=intento.total,
         porcentaje=porcentaje,
+        estrellas=estrellas_por_intento(intento.aciertos, intento.total),
         fecha=intento.fecha,
     )

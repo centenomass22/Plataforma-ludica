@@ -94,6 +94,10 @@
     const intento = await resp.json();
     tarjetaPregunta.hidden = true;
     resumenEl.hidden = false;
+    const estrellasTexto = "★".repeat(intento.estrellas);
+    const etiquetaEstrellas = intento.estrellas === 1 ? "estrella" : "estrellas";
+    document.getElementById("estrellas-resultado").textContent =
+      `${estrellasTexto} (${intento.estrellas} ${etiquetaEstrellas})`;
     document.getElementById("texto-resultado").textContent =
       `Lograste ${intento.aciertos} de ${intento.total} aciertos (${intento.porcentaje}%).`;
   }

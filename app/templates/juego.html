@@ -29,8 +29,8 @@
     <div class="marcador" style="position: static;">
       <img src="/static/avatares/{{ nino.avatar }}.svg" alt="{{ nino.avatar }}" width="56" height="56">
       <div>
-        <strong>{{ nino.alias }}</strong>
-        <small>Avatar {{ nino.avatar }}</small>
+        <strong>★ {{ progreso.total }} estrellas</strong>
+        <small>{{ nino.alias }} · {{ nino.avatar }}</small>
       </div>
     </div>
   </section>
@@ -45,11 +45,16 @@
 
     <div class="rejilla-cursos" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
       {% for actividad in actividades %}
+        {% set mejores = progreso.estrellas.get(actividad.id|string, 0) %}
         <article class="tarjeta-curso">
           <div class="contenido-curso">
             <div class="etiquetas-curso">
               <span class="etiqueta etiqueta-lila">ACTIVIDAD {{ actividad.orden }}</span>
-              <span class="duracion">{{ actividad.preguntas|length }} preguntas</span>
+              {% if mejores > 0 %}
+                <span class="etiqueta etiqueta-amarilla" aria-label="{{ mejores }} estrellas">{{ "★" * mejores }}</span>
+              {% else %}
+                <span class="duracion">Sin ★ aún</span>
+              {% endif %}
             </div>
             <h3>{{ actividad.titulo }}</h3>
             <p>{{ actividad.descripcion }}</p>
