@@ -8,7 +8,7 @@ from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 
 from app import proyecto
-from app.modelos import Nino
+from app.modelos import Docente, Nino
 from app.rutas.dependencias import SesionDep
 from app.servicios.actividades import listar_actividades
 from app.servicios.docentes import autenticar
@@ -20,6 +20,7 @@ from app.servicios.ninos import (
     listar_ninos_de_clase,
     obtener_clase_por_codigo,
 )
+from app.servicios.reporte import generar_reporte
 
 CARPETA_APP = Path(__file__).resolve().parent.parent
 plantillas = Jinja2Templates(directory=CARPETA_APP / "templates")
@@ -250,6 +251,50 @@ def procesar_docente_ingreso(
     request.session["docente_id"] = docente.id
     return RedirectResponse(
         url="/docente/reporte", status_code=status.HTTP_303_SEE_OTHER
+    )
+
+
+def _docente_en_sesion(request: Request, sesion: SesionDep) -> Docente | None:
+    """Obtiene el docente autenticado en la sesión para páginas administrativas."""
+    docente_id = request.session.get("docente_id")
+    if docente_id is None:
+        return None
+    docente = sesion.get(Docente, docente_id)
+    if docente is None:
+        request.session.pop("docente_id", None)
+    return docente
+
+
+@router.get("/docente/reporte", response_class=HTMLResponse)
+def pagina_docente_reporte(
+    request: Request, sesion: SesionDep, alias: str | None = None
+):
+    """Muestra la tabla de progreso por niño y filtro por alias para el docente."""
+    docente = _docente_en_sesion(request, sesion)
+    if docente is None:
+        return RedirectResponse(
+            url="/docente/ingreso", status_code=status.HTTP_303_SEE_OTHER
+        )
+    filas = generar_reporte(sesion, alias=alias)
+    return plantillas.TemplateResponse(
+        request,
+        "reporte.html",
+        {
+            "docente": docente,
+            "filas": filas,
+            "alias": alias or "",
+            "curso": proyecto.CURSO,
+            "mecanica": proyecto.MECANICA,
+        },
+    )
+
+
+@router.post("/docente/salir")
+def cerrar_sesion_docente(request: Request):
+    """Cierra la sesión del docente desde el reporte y vuelve al ingreso."""
+    request.session.pop("docente_id", None)
+    return RedirectResponse(
+        url="/docente/ingreso", status_code=status.HTTP_303_SEE_OTHER
     )
 
 
