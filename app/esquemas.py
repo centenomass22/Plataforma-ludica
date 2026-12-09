@@ -144,4 +144,5 @@ class IntentoSalida(BaseModel):
     aciertos: int
     total: int
     porcentaje: int
+    estrellas: int
     fecha: datetime

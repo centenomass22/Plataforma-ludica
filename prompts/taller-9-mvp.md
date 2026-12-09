@@ -61,3 +61,33 @@ Si la pregunta 1, «¿Qué parte de la planta absorbe el agua y los nutrientes d
 ```
 
 **Resultado:** Se implementó la pantalla de juego y el registro de intentos en el primer intento (`50 passed` y `ruff check .` sin errores).
+
+
+## Regla de la mecánica
+
+**Objetivo:** implementar la regla de la mecánica Estrellas en `app/servicios/mecanica.py`, exponer `GET /api/progreso`, conectar `al_registrar_intento` en `POST /api/intentos` y mostrar las estrellas en `/juego` y al finalizar `/juego/{id}`.
+
+**Herramienta y modelo:** Antigravity con modelo Gemini.
+
+**Prompt:**
+```markdown
+## Rol
+Actúa como desarrollador backend con experiencia en FastAPI, SQLModel y reglas de juegos educativos.
+
+## Objetivo
+Implementar la regla de la mecánica del proyecto, descrita en specs/contrato-mecanica.md, y mostrar su estado al niño en las pantallas del juego.
+
+## Contexto
+Lee AGENTS.md, specs/respuestas-cliente.md, specs/contrato-mecanica.md, app/modelos/__init__.py, app/datos_iniciales.py, app/servicios/fechas.py, app/servicios/juego.py, app/rutas/juego.py, app/rutas/paginas.py, app/templates/juego.html, app/templates/jugar.html, app/static/juego.js, tests/aceptacion/conftest.py y el archivo tests/aceptacion/test_mecanica_estrellas.py del proyecto. La prueba es el contrato: si el código y la prueba no coinciden, se corrige el código.
+
+## Restricciones
+- La regla va en app/servicios/mecanica.py, con los nombres exactos del contrato y sin depender de FastAPI.
+- app/servicios/mecanica.py define al_registrar_intento(sesion, nino_id) y progreso(sesion, nino_id). POST /api/intentos llama a al_registrar_intento después de guardar el intento. GET /api/progreso, en app/rutas/juego.py, devuelve progreso para el niño de la sesión, o 401 sin sesión.
+- Las pantallas /juego y /juego/{id} muestran el total de estrellas, las mejores estrellas por actividad con ★ y las estrellas ganadas en el intento.
+- No modifiques ningún archivo de la carpeta tests, specs/contrato-mecanica.md ni requirements.txt.
+
+## Ejemplo
+Con la mecánica Estrellas, estrellas_por_intento(4, 5) devuelve 2, y al terminar una actividad con 4 de 5 aciertos la pantalla muestra ★★.
+```
+
+**Resultado:** Se implementó la mecánica Estrellas en `app/servicios/mecanica.py` junto con `GET /api/progreso` y la visualización de estrellas en `/juego` y `/juego/{id}` (`61 passed` y `ruff check .` sin errores).
