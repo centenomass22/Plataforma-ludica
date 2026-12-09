@@ -73,3 +73,11 @@ class Intento(SQLModel, table=True):
 
     nino: Nino | None = Relationship(back_populates="intentos")
     actividad: Actividad | None = Relationship(back_populates="intentos")
+
+
+class Docente(SQLModel, table=True):
+    """Representa al docente autenticado para gestionar actividades y ver reportes."""
+
+    id: int | None = Field(default=None, primary_key=True)
+    usuario: str = Field(unique=True)
+    hash_contrasena: str

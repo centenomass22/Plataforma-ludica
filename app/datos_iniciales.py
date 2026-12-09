@@ -1,8 +1,11 @@
-"""Carga inicial idempotente de clase, niños ficticios y actividades de Ciencias."""
+"""Carga inicial idempotente de clase, niños ficticios, actividades y docente."""
+
+import os
 
 from sqlmodel import Session, select
 
-from app.modelos import Actividad, Clase, Nino, Pregunta
+from app.modelos import Actividad, Clase, Docente, Nino, Pregunta
+from app.servicios.docentes import crear_docente
 
 ACTIVIDADES_CIENCIAS = [
     {
@@ -139,3 +142,13 @@ def cargar_datos_iniciales(sesion: Session) -> None:
             )
 
     sesion.commit()
+
+
+def crear_docente_inicial(sesion: Session) -> None:
+    """Crea el usuario docente inicial con DOCENTE_CONTRASENA si no existe ninguno."""
+    contrasena = os.getenv("DOCENTE_CONTRASENA")
+    if not contrasena:
+        return
+    if sesion.exec(select(Docente)).first() is not None:
+        return
+    crear_docente(sesion, "docente", contrasena)

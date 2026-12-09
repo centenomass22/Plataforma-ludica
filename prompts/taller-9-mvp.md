@@ -91,3 +91,34 @@ Con la mecánica Estrellas, estrellas_por_intento(4, 5) devuelve 2, y al termina
 ```
 
 **Resultado:** Se implementó la mecánica Estrellas en `app/servicios/mecanica.py` junto con `GET /api/progreso` y la visualización de estrellas en `/juego` y `/juego/{id}` (`61 passed` y `ruff check .` sin errores).
+
+
+## Acceso del docente
+
+**Objetivo:** implementar el acceso del docente con usuario y contraseña almacenada como hash PBKDF2-SHA256, y proteger la creación, edición y eliminación de actividades.
+
+**Herramienta y modelo:** Antigravity con modelo Gemini.
+
+**Prompt:**
+```markdown
+## Rol
+Actúa como desarrollador backend con experiencia en FastAPI y en seguridad de aplicaciones web.
+
+## Objetivo
+Implementar el acceso del docente con usuario y contraseña, y proteger la gestión de actividades para que solo el docente pueda crear, modificar o eliminar actividades.
+
+## Contexto
+Lee AGENTS.md, specs/spec.md, app/modelos/__init__.py, app/rutas/dependencias.py, app/rutas/actividades.py, app/rutas/paginas.py, app/datos_iniciales.py, app/main.py, .env.example, tests/aceptacion/conftest.py, tests/aceptacion/test_docente.py y tests/aceptacion/test_actividades.py.
+
+## Restricciones
+- Hash PBKDF2-SHA256 con 600 000 iteraciones y sal aleatoria de 16 bytes en app/servicios/seguridad.py, comparado con hmac.compare_digest.
+- Servicios en app/servicios/docentes.py, dependencia docente_actual en app/rutas/dependencias.py y rutas en app/rutas/docente.py (tags=["Docente"]).
+- POST, PUT y DELETE de /api/actividades protegidos con docente_actual.
+- Docente inicial creado desde app/datos_iniciales.py usando DOCENTE_CONTRASENA y documentado sin valor en .env.example.
+- No modificar tests ni requirements.txt.
+
+## Ejemplo
+Sin ingreso, POST /api/actividades responde 401. Después de POST /api/docente/ingreso con {"usuario": "docente", "contrasena": "clave-de-prueba-123"}, la misma petición responde 201.
+```
+
+**Resultado:** Se implementó el acceso del docente y la protección de actividades en el primer intento (`73 passed` y `ruff check .` sin errores).
