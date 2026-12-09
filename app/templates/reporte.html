@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block titulo %}Reporte de progreso | {{ curso }}{% endblock %}
+
+{% block contenido %}
+<header class="barra-superior">
+  <a class="marca" href="/" aria-label="Chispa, ir al inicio">
+    <span class="marca-icono" aria-hidden="true">✦</span>
+    <span class="marca-texto">chispa<small>APRENDE JUGANDO</small></span>
+  </a>
+  <div class="perfil">
+    <div class="boton-aula">
+      <span class="punto-aula" aria-hidden="true"></span>
+      <strong>{{ docente.usuario }}</strong>
+    </div>
+    <form method="post" action="/docente/salir">
+      <button class="boton boton-oscuro" type="submit">Salir</button>
+    </form>
+  </div>
+</header>
+
+<main class="pagina">
+  <section class="seccion-cursos" style="margin-top: 32px;">
+    <div class="encabezado-seccion">
+      <div>
+        <p class="sobretitulo sobretitulo-suave">REPORTE DEL DOCENTE · {{ curso|upper }}</p>
+        <h1>Progreso de los niños ({{ mecanica }})</h1>
+        <p class="texto-seccion">Consulta los intentos realizados, las actividades completadas y el tiempo total de juego.</p>
+      </div>
+      <form method="get" action="/docente/reporte" style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+        <label class="solo-lectores" for="alias">Buscar por alias</label>
+        <input
+          id="alias"
+          name="alias"
+          class="campo-codigo"
+          style="width: 220px; text-transform: none;"
+          type="text"
+          value="{{ alias }}"
+          placeholder="Buscar por alias..."
+        >
+        <button class="boton boton-oscuro" type="submit">Buscar</button>
+      </form>
+    </div>
+
+    <div class="dialogo-contenido" style="padding: 18px 22px; overflow-x: auto;">
+      {% if filas %}
+        <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+          <thead>
+            <tr style="border-bottom: 2px solid #eeedf4; text-align: left;">
+              <th style="padding: 12px 10px;">Avatar</th>
+              <th style="padding: 12px 10px;">Alias</th>
+              <th style="padding: 12px 10px;">Intentos</th>
+              <th style="padding: 12px 10px;">Actividades completadas</th>
+              <th style="padding: 12px 10px;">Tiempo de juego</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for fila in filas %}
+              <tr style="border-bottom: 1px solid #f2f1f7;">
+                <td style="padding: 12px 10px;">
+                  <img src="/static/avatares/{{ fila.avatar }}.svg" alt="{{ fila.avatar }}" width="32" height="32">
+                </td>
+                <td style="padding: 12px 10px;"><strong>{{ fila.alias }}</strong></td>
+                <td style="padding: 12px 10px;">{{ fila.intentos }}</td>
+                <td style="padding: 12px 10px;">{{ fila.actividades_completadas }}</td>
+                <td style="padding: 12px 10px;">{{ "%.1f"|format(fila.tiempo_juego_segundos / 60) }} min</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p class="texto-seccion">No se encontraron niños que coincidan con el filtro.</p>
+      {% endif %}
+    </div>
+  </section>
+</main>
+{% endblock %}

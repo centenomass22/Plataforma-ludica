@@ -122,3 +122,32 @@ Sin ingreso, POST /api/actividades responde 401. Después de POST /api/docente/i
 ```
 
 **Resultado:** Se implementó el acceso del docente y la protección de actividades en el primer intento (`73 passed` y `ruff check .` sin errores).
+
+
+## Reporte de progreso
+
+**Objetivo:** implementar el reporte de progreso para el docente con el total de intentos, actividades distintas completadas, tiempo total de juego y filtro por alias.
+
+**Herramienta y modelo:** Antigravity con modelo Gemini.
+
+**Prompt:**
+```markdown
+## Rol
+Actúa como desarrollador web con experiencia en FastAPI, SQLModel y Jinja2.
+
+## Objetivo
+Implementar el reporte de progreso para el docente: por cada niño, cuántos intentos hizo, cuántas actividades distintas completó y cuánto tiempo jugó, con un filtro por alias.
+
+## Contexto
+Lee AGENTS.md, specs/spec.md, specs/respuestas-cliente.md, app/modelos/__init__.py, app/rutas/dependencias.py, app/rutas/docente.py, app/rutas/paginas.py, app/templates/base.html, app/static/estilos.css, tests/aceptacion/conftest.py y tests/aceptacion/test_reporte.py.
+
+## Restricciones
+- La consulta va en app/servicios/reporte.py; la ruta GET /api/reporte va en app/rutas/docente.py y recibe el docente con docente_actual.
+- GET /docente/reporte usa app/templates/reporte.html extendiendo base.html, muestra el tiempo en minutos con un decimal, incluye buscador por alias y botón Salir (POST /docente/salir), y redirige con 303 a /docente/ingreso sin sesión.
+- No modificar tests ni requirements.txt.
+
+## Ejemplo
+Si Colibrí hizo 3 intentos, de 60, 40 y 50 segundos, en 2 actividades distintas, su fila incluye {"alias": "Colibrí", "intentos": 3, "actividades_completadas": 2, "tiempo_juego_segundos": 150}, y la página muestra 2.5 minutos. GET /api/reporte?alias=tort devuelve solo la fila de Tortuga.
+```
+
+**Resultado:** Se implementó `GET /api/reporte` y `/docente/reporte` en el primer intento (`78 passed` y `ruff check .` sin errores).
