@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block titulo %}{{ actividad.titulo }} | {{ curso }}{% endblock %}
+
+{% block contenido %}
+<header class="barra-superior">
+  <a class="marca" href="/juego" aria-label="Volver a actividades">
+    <span class="marca-icono" aria-hidden="true">✦</span>
+    <span class="marca-texto">chispa<small>APRENDE JUGANDO</small></span>
+  </a>
+  <div class="perfil">
+    <div class="boton-aula">
+      <img src="/static/avatares/{{ nino.avatar }}.svg" alt="{{ nino.avatar }}" width="24" height="24">
+      <strong>{{ nino.alias }}</strong>
+    </div>
+    <a class="boton boton-curso" style="width: auto; margin-top: 0;" href="/juego">Volver</a>
+  </div>
+</header>
+
+<main class="pagina">
+  <section
+    id="zona-juego"
+    class="dialogo-contenido"
+    data-actividad-id="{{ actividad.id }}"
+    style="max-width: 620px; margin: 40px auto;"
+  >
+    <span class="etiqueta-reto">{{ actividad.titulo|upper }}</span>
+
+    <div id="tarjeta-pregunta">
+      <p id="progreso-pregunta" class="sobretitulo sobretitulo-suave">CARGANDO...</p>
+      <h2 id="enunciado-pregunta" class="pregunta-reto">Preparando preguntas...</h2>
+      <div id="opciones-pregunta" class="opciones-reto"></div>
+      <p id="feedback-pregunta" class="feedback-reto" role="status" aria-live="polite"></p>
+      <button id="boton-siguiente" class="boton boton-oscuro boton-continuar" type="button" hidden>
+        Siguiente pregunta
+      </button>
+    </div>
+
+    <div id="resumen-juego" class="resultado-reto" hidden>
+      <span class="emoji-resultado" aria-hidden="true">🎉</span>
+      <h2>¡Actividad completada!</h2>
+      <p id="texto-resultado"></p>
+      <a class="boton boton-oscuro" href="/juego">Volver a las actividades</a>
+    </div>
+  </section>
+</main>
+
+<script src="/static/juego.js"></script>
+{% endblock %}

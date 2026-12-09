@@ -1,5 +1,6 @@
-"""Esquemas Pydantic de entrada y salida para la API de actividades y entrada."""
+"""Esquemas Pydantic de entrada y salida para la API de actividades, entrada y juego."""
 
+from datetime import datetime
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
@@ -85,3 +86,62 @@ class NinoSalida(BaseModel):
     id: int
     alias: str
     avatar: str
+
+
+class PreguntaJuegoSalida(BaseModel):
+    """Pregunta enviada al navegador durante el juego, sin respuesta correcta."""
+
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    enunciado: str
+    opciones: list[str]
+
+
+class ActividadJuegoSalida(BaseModel):
+    """Actividad enviada al navegador para jugar, sin respuestas correctas."""
+
+    id: int
+    titulo: str
+    descripcion: str
+    preguntas: list[PreguntaJuegoSalida]
+
+
+class RespuestaEntrada(BaseModel):
+    """Respuesta enviada por el niño para una pregunta de la actividad."""
+
+    pregunta_id: int
+    respuesta: str
+
+
+class RespuestaSalida(BaseModel):
+    """Resultado devuelto por el servidor al revisar una respuesta."""
+
+    correcta: bool
+    respuesta_correcta: str
+
+
+class IntentoEntrada(BaseModel):
+    """Datos enviados al finalizar una actividad para registrar el intento."""
+
+    actividad_id: int
+    aciertos: int = Field(ge=0)
+    total: int = Field(ge=1)
+    duracion_segundos: int = Field(ge=0)
+
+    @model_validator(mode="after")
+    def validar_aciertos_no_superan_total(self) -> "IntentoEntrada":
+        if self.aciertos > self.total:
+            raise ValueError("Los aciertos no pueden superar el total de preguntas.")
+        return self
+
+
+class IntentoSalida(BaseModel):
+    """Representación del intento guardado con su porcentaje calculado."""
+
+    id: int
+    actividad_id: int
+    aciertos: int
+    total: int
+    porcentaje: int
+    fecha: datetime

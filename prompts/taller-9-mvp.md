@@ -30,3 +30,34 @@ Con la clase CIE401, POST /api/ingreso con {"codigo": "CIE401", "nino_id": 1, "a
 ```
 
 **Resultado:** Se implementó la entrada del niño en el primer intento (`35 passed` y `ruff check .` sin errores).
+
+
+## Pantalla de juego
+
+**Objetivo:** implementar la pantalla de juego: el niño ve las actividades, responde las preguntas de una actividad, sabe de inmediato si acertó y, al terminar, se registra su intento con fecha de Colombia.
+
+**Herramienta y modelo:** Antigravity con modelo Gemini.
+
+**Prompt:**
+```markdown
+## Rol
+Actúa como desarrollador web con experiencia en FastAPI, SQLModel, Jinja2 y JavaScript.
+
+## Objetivo
+Implementar la pantalla de juego: el niño ve las actividades, responde las preguntas de una actividad, sabe de inmediato si acertó y, al terminar, se registra su intento.
+
+## Contexto
+Lee AGENTS.md, specs/spec.md, specs/respuestas-cliente.md, app/modelos/__init__.py, app/rutas/dependencias.py, app/rutas/paginas.py, app/servicios/actividades.py, app/templates/base.html, app/static/estilos.css, tests/aceptacion/conftest.py y tests/aceptacion/test_juego.py.
+
+## Restricciones
+- La revisión de cada respuesta la hace el servidor: juego.js nunca recibe la respuesta correcta antes de que el niño responda.
+- Lógica en app/servicios/juego.py, rutas API en app/rutas/juego.py (tags=["Juego"]) con dependencia nino_actual.
+- Fecha del intento en hora de Colombia con ahora_colombia() en app/servicios/fechas.py y sa_column=Column(DateTime) en Intento.fecha.
+- Validaciones del intento en esquema Pydantic y plantillas juego.html y jugar.html.
+- No modificar tests ni requirements.txt.
+
+## Ejemplo
+Si la pregunta 1, «¿Qué parte de la planta absorbe el agua y los nutrientes del suelo?», tiene la respuesta correcta Raíz, POST /api/actividades/1/respuestas con {"pregunta_id": 1, "respuesta": "Hoja"} responde {"correcta": false, "respuesta_correcta": "Raíz"}.
+```
+
+**Resultado:** Se implementó la pantalla de juego y el registro de intentos en el primer intento (`50 passed` y `ruff check .` sin errores).

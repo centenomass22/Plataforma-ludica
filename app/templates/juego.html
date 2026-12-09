@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block titulo %}Jugar | {{ curso }}{% endblock %}
+
+{% block contenido %}
+<header class="barra-superior">
+  <a class="marca" href="/" aria-label="Chispa, ir al inicio">
+    <span class="marca-icono" aria-hidden="true">✦</span>
+    <span class="marca-texto">chispa<small>APRENDE JUGANDO</small></span>
+  </a>
+  <div class="perfil">
+    <div class="boton-aula">
+      <img src="/static/avatares/{{ nino.avatar }}.svg" alt="{{ nino.avatar }}" width="24" height="24">
+      <strong>{{ nino.alias }}</strong>
+    </div>
+    <form method="post" action="/salir">
+      <button class="boton boton-oscuro" type="submit">Salir</button>
+    </form>
+  </div>
+</header>
+
+<main class="pagina">
+  <section class="bienvenida" style="min-height: 200px; margin: 28px 0 34px; padding: 34px 40px;">
+    <div class="bienvenida-texto">
+      <p class="sobretitulo">CURSO DE {{ curso|upper }} · MECÁNICA {{ mecanica|upper }}</p>
+      <h1>¡Hola, {{ nino.alias }}!</h1>
+      <p class="descripcion-bienvenida">Elige una actividad para responder sus preguntas y sumar puntos.</p>
+    </div>
+    <div class="marcador" style="position: static;">
+      <img src="/static/avatares/{{ nino.avatar }}.svg" alt="{{ nino.avatar }}" width="56" height="56">
+      <div>
+        <strong>{{ nino.alias }}</strong>
+        <small>Avatar {{ nino.avatar }}</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion-cursos" aria-labelledby="titulo-actividades-juego">
+    <div class="encabezado-seccion">
+      <div>
+        <p class="sobretitulo sobretitulo-suave">ACTIVIDADES DISPONIBLES</p>
+        <h2 id="titulo-actividades-juego">Elige tu siguiente reto</h2>
+      </div>
+    </div>
+
+    <div class="rejilla-cursos" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
+      {% for actividad in actividades %}
+        <article class="tarjeta-curso">
+          <div class="contenido-curso">
+            <div class="etiquetas-curso">
+              <span class="etiqueta etiqueta-lila">ACTIVIDAD {{ actividad.orden }}</span>
+              <span class="duracion">{{ actividad.preguntas|length }} preguntas</span>
+            </div>
+            <h3>{{ actividad.titulo }}</h3>
+            <p>{{ actividad.descripcion }}</p>
+            <a class="boton boton-curso" href="/juego/{{ actividad.id }}">
+              Jugar actividad <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+</main>
+{% endblock %}
