@@ -146,3 +146,16 @@ class IntentoSalida(BaseModel):
     porcentaje: int
     estrellas: int
     fecha: datetime
+
+
+class DocenteIngresoEntrada(BaseModel):
+    """Credenciales enviadas por el docente para iniciar sesión."""
+
+    usuario: str = Field(min_length=1)
+    contrasena: str = Field(min_length=1)
+
+
+class DocenteSalida(BaseModel):
+    """Información pública del docente autenticado."""
+
+    usuario: str

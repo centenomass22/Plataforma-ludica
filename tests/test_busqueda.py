@@ -7,6 +7,7 @@ from sqlmodel.pool import StaticPool
 
 from app.db import obtener_sesion
 from app.main import app
+from app.servicios.docentes import crear_docente
 
 
 @pytest.fixture
@@ -22,7 +23,14 @@ def sesion():
 @pytest.fixture
 def cliente(sesion):
     app.dependency_overrides[obtener_sesion] = lambda: sesion
-    yield TestClient(app)
+    crear_docente(sesion, "docente", "clave-de-prueba-123")
+    client = TestClient(app)
+    respuesta = client.post(
+        "/api/docente/ingreso",
+        json={"usuario": "docente", "contrasena": "clave-de-prueba-123"},
+    )
+    assert respuesta.status_code == 200
+    yield client
     app.dependency_overrides.clear()
 
 
