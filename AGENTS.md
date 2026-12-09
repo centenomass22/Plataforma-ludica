@@ -49,3 +49,5 @@ Cada vez que el agente se equivoque, escriba aquí la regla que evita repetir el
 
 - Las dependencias de FastAPI se declaran con `Annotated[Session, Depends(obtener_sesion)]`, porque Ruff rechaza `Depends` como valor por defecto (`B008`).
 - La carga inicial en `app/datos_iniciales.py` debe verificar primero si existe una clase antes de insertar, para mantenerse idempotente en cada reinicio.
+- Los campos `datetime` se declaran con `sa_column=Column(DateTime)` y se guardan en hora de Colombia, porque SQLModel rechaza fechas sin zona horaria en otras columnas.
+- Al proteger rutas de escritura existentes (como `POST /api/actividades`), las pruebas propias fuera de `tests/aceptacion/` deben autenticar al docente sin modificar las pruebas de aceptación del paquete.

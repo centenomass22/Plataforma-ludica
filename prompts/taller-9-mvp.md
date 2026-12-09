@@ -151,3 +151,30 @@ Si Colibrí hizo 3 intentos, de 60, 40 y 50 segundos, en 2 actividades distintas
 ```
 
 **Resultado:** Se implementó `GET /api/reporte` y `/docente/reporte` en el primer intento (`78 passed` y `ruff check .` sin errores).
+
+
+## Versión 1.0
+
+**Objetivo:** reescribir `README.md` para la versión 1.0 del MVP y actualizar `VERSION`, `STATE.md` y `AGENTS.md`.
+
+**Herramienta y modelo:** Antigravity con modelo Gemini.
+
+**Prompt:**
+```markdown
+## Rol
+Actúa como redactor técnico con experiencia en la documentación de proyectos de software.
+
+## Objetivo
+Reescribir README.md para la versión 1.0 de la plataforma lúdica, de modo que otra persona pueda entender el producto, ejecutarlo en su equipo y publicarlo.
+
+## Contexto
+Lee AGENTS.md, STATE.md, specs/spec.md, specs/respuestas-cliente.md, specs/contrato-mecanica.md, app/proyecto.py, requirements.txt, .env.example, render.yaml y .github/workflows.
+
+## Restricciones
+- El README tiene estas secciones, en este orden: Descripción, Funcionalidades, Requisitos, Ejecución local, Pruebas, Despliegue, Dirección pública y Limitaciones conocidas.
+- En Limitaciones conocidas se explica la persistencia temporal de SQLite en el plan gratuito de Render, que GET /api/actividades es público y muestra las respuestas correctas, y que los aciertos de cada intento los envía el navegador.
+- Cada comando va en un bloque de código y sin contraseñas ni claves reales.
+- Lenguaje académico, neutro e impersonal, y solo modifica README.md.
+```
+
+**Resultado:** Se redactó `README.md` con las ocho secciones requeridas, se actualizó `VERSION = "1.0.0"` en `app/proyecto.py`, se actualizaron `STATE.md` y `AGENTS.md`, y se mantuvo la suite en verde (`78 passed` y `ruff check .` sin errores).
